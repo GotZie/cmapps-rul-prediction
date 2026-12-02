@@ -1,0 +1,18 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "model_type": "LSTM",
+    "sequence_length": 30,
+    "number_of_features": 17,
+    "rul_cap": 125,
+    "architecture": {
+        "lstm_units": 64,
+        "dropout": 0.2,
+        "dense_units": 32,
+        "output_units": 1
+    },
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss_function": "MSE",
+    "batch_size": 128,
+    "maximum_epochs": 50
+}
