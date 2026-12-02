@@ -46,19 +46,17 @@ Each observation contains:
 
 The official test datasets are accompanied by RUL labels that represent the remaining cycles after the last recorded observation for each test engine.
 
-### Data Source
+### Dataset Source and Availability
 
 NASA Prognostics Center of Excellence (PCoE) Data Repository:
-* [NASA C-MAPSS Turbofan Engine Degradation Simulation Dataset](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data)
+*[NASA C-MAPSS Turbofan Engine Degradation Simulation Dataset](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data)*
 
-The raw dataset is not included in this repository. Users should obtain the dataset from the NASA repository and place the files in the corresponding training, test, and RUL files in their respective directories under `data/raw/`.
-### Dataset Availability
+The raw dataset is not included in this repository. Instead, an automated download and extraction process is provided in the project notebook.
 
-The raw NASA C-MAPSS dataset is not included in this repository. Users are required to obtain the dataset from the [NASA Prognostics Center of Excellence (PCoE) Data Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/).
+When executed, the notebook checks whether the required dataset files are already available in data/raw/. If they are missing, it downloads the dataset archive, extracts the required files, and makes them available for subsequent processing.
 
-After downloading, extract the dataset and place the corresponding training, test, and RUL files in their respective directories under `data/raw/`.
+*Note: An active internet connection is required for the initial download. Once the dataset has been downloaded and extracted, subsequent runs will reuse the existing files without downloading them again.*
 
-Refer to the project structure for the expected directory organisation.
 
 ## Project Methodology
 
@@ -217,13 +215,13 @@ NASA_Turbofan_Project/
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/GotZie/cmapps-rul-prediction
 ```
 
 Navigate into the project directory:
 
 ```bash
-cd NASA_Turbofan_Project/FD001
+cd FD001
 ```
 
 ### 2. Install Dependencies
